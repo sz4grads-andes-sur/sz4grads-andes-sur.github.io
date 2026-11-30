@@ -1,0 +1,17 @@
+{{ $item := .item }}
+{{ $img := partial "functions/get_featured_image.html" $item }}
+{{ $date := $item.Params.event_start | default $item.Date }}
+<article class="ns-slide" aria-roledescription="diapositiva">
+  {{ with $item.Params.carousel_images }}
+  {{/* Varias imágenes (ej. afiches verticales) lado a lado, completas, en el marco 16:9 */}}
+  <div class="ns-media ns-multi">{{ range . }}{{ with $item.Resources.Get . }}<img src="{{ (.Resize "x880 webp").RelPermalink }}" alt="" loading="lazy">{{ end }}{{ end }}</div>
+  {{ else }}
+  <div class="ns-media">{{ with $img }}<img src="{{ (.Resize "x880 webp").RelPermalink }}" alt="" loading="lazy">{{ else }}<div class="ns-ph" aria-hidden="true"></div>{{ end }}</div>
+  {{ end }}
+  <div class="ns-txt">
+    <time datetime="{{ time.Format "2006-01-02" $date }}">{{ time.Format ":date_long" $date }}</time>
+    <h3>{{ $item.Title }}</h3>
+    <p>{{ partial "functions/get_summary" $item | plainify }}</p>
+    <a class="m3-btn ns-btn" href="{{ $item.RelPermalink }}">Leer más</a>
+  </div>
+</article>

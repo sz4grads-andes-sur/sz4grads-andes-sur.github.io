@@ -1,0 +1,33 @@
+</div>
+<div class="ns-ctrl">
+  <button class="ns-arrow ns-prev" aria-label="Anterior"><svg viewBox="0 0 24 36"><path d="M17 4 5 18l12 14"/></svg></button>
+  <div class="ns-dots"></div>
+  <button class="ns-arrow ns-next" aria-label="Siguiente"><svg viewBox="0 0 24 36"><path d="M7 4l12 14L7 32"/></svg></button>
+</div>
+</div>
+<script>
+document.querySelectorAll('.ns').forEach(function (ns) {
+  var track = ns.querySelector('.ns-track'), slides = track.children, dots = ns.querySelector('.ns-dots'), n = slides.length;
+  var cur = function () {
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) return n - 1;
+    var step = n > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+    return Math.round(track.scrollLeft / step);
+  };
+  var go = function (i) { track.scrollLeft = slides[(i + n) % n].offsetLeft - slides[0].offsetLeft; };
+  for (var i = 0; i < n; i++) {
+    var b = document.createElement('button'); b.setAttribute('aria-label', 'Ir a ' + (i + 1));
+    b.onclick = go.bind(null, i); dots.appendChild(b);
+  }
+  var mark = function () { var c = cur(); [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === c); }); };
+  track.addEventListener('scroll', mark); mark();
+  ns.querySelector('.ns-prev').onclick = function () { go(cur() - 1); };
+  ns.querySelector('.ns-next').onclick = function () { go(cur() + 1); };
+  // autoplay cada 6 s; se pausa con el mouse encima, al enfocar, o si el usuario prefiere menos movimiento
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var paused = false;
+    ['mouseenter', 'focusin'].forEach(function (e) { ns.addEventListener(e, function () { paused = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { ns.addEventListener(e, function () { paused = false; }); });
+    setInterval(function () { if (!paused) go(cur() + 1); }, 6000);
+  }
+});
+</script>

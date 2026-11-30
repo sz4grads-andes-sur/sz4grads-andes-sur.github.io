@@ -1,0 +1,34 @@
+name: Importar videos de YouTube
+
+on:
+  schedule:
+    - cron: '0 12 * * *'  # todos los días, 09:00 hora de Chile
+  workflow_dispatch:
+
+permissions:
+  contents: write  # para hacer commit de las fichas nuevas
+  actions: write   # para lanzar el deploy
+
+jobs:
+  importar:
+    if: github.repository_owner != 'HugoBlox'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Crear fichas de videos nuevos
+      run: python3 scripts/importar_youtube.py
+
+    - name: Commit y deploy si hay videos nuevos
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        git add content/events
+        git diff --cached --quiet && { echo "Sin videos nuevos."; exit 0; }
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Agrega charlas nuevas desde YouTube"
+        git push
+        # un push hecho con GITHUB_TOKEN no dispara otros workflows, así que lanzamos el deploy a mano
+        gh workflow run deploy.yml --ref main

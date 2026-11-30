@@ -10,14 +10,18 @@ sections:
         Registro de nuestro Ciclo de Charlas y de la serie Ciencia y Sociedad. También puedes verlas y suscribirte en nuestro [canal de YouTube](https://www.youtube.com/@SZ4GradsAndesSur).
     design:
       columns: '1'
-  - block: markdown
+  - block: collection
     id: y2026
     content:
       title: '2026'
-      text: |-
-        🎬 **Próximamente disponibles.** Las charlas de este año se publicarán aquí apenas estén subidas.
+      count: 0
+      filters:
+        folders:
+          - events
+        tags:
+          - '2026'
     design:
-      columns: '1'
+      view: card
   - block: collection
     id: y2025
     content:

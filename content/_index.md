@@ -18,8 +18,13 @@ sections:
     design:
       # Use the new Gradient Mesh which automatically adapts to the selected theme colors
       background:
-        gradient_mesh:
-          enable: true
+        # Aconcagua, dominio público (Wikimedia Commons: "File:Aconcagua fjell.jpg")
+        image:
+          filename: andes-aconcagua-2.jpg
+          filters:
+            brightness: 0.5
+          parallax: false
+        text_color_light: true
 
       # Name heading sizing to accommodate long or short names
       name:
@@ -72,6 +77,25 @@ sections:
   #         - events
   #   design:
   #     view: card
+  - block: collection
+    id: carrusel
+    content:
+      title: Novedades
+      count: 10
+      filters:
+        folders:
+          - blog
+          - events
+    design:
+      view: carousel
+      background:
+        # Aconcagua, CC0 (Wikimedia Commons: "File:Aconcagua. (Unsplash).jpg")
+        image:
+          filename: andes-aconcagua.jpg
+          filters:
+            brightness: 0.6
+          parallax: false
+        text_color_light: true
   - block: markdown
     id: news
     content:
